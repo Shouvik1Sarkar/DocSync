@@ -789,7 +789,7 @@ export const inviteSpecificCollaborator = asyncHandler(async (req, res) => {
     const token = crypto.randomBytes(32).toString("hex");
 
     // console.log("TOKEN", token)
-    logger.info({ token }, "TOKEN")
+    // logger.info({ token }, "TOKEN")
 
     const tokenHash = crypto
         .createHash("sha256")

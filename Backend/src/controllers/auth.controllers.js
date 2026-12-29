@@ -67,7 +67,7 @@ export const register = asyncHandler(async (req, res) => {
     }
 
 
-    logger.info({ otp: otp }, "--->")
+    // logger.info({ otp: otp }, "--->")
 
     user.save({ validateBeforeSave: false })
 
@@ -84,11 +84,11 @@ export const verify_email = asyncHandler(async (req, res) => {
         throw new ApiError(400, "Otp not found.")
     }
 
-    logger.info({ otp: otp }, "otp: ")
+    // logger.info({ otp: otp }, "otp: ")
 
     let hashedOtp = crypto.createHash("sha256").update(otp).digest("hex");
 
-    logger.info({ hashedOtp: hashedOtp }, "Hased otp")
+    // logger.info({ hashedOtp: hashedOtp }, "Hased otp")
 
     const user = await User.findOne({
         $and: [
@@ -142,8 +142,6 @@ export const verify_email = asyncHandler(async (req, res) => {
 
         sameSite: "strict",
     };
-
-
 
     return res.status(200)
         .cookie("refreshToken", refreshToken, options)
@@ -390,7 +388,7 @@ export const forgotPassword = asyncHandler(async (req, res) => {
         throw new ApiError(400, "otp not created")
     }
 
-    logger.info({ otp: otp }, "OTP: ")
+    // logger.info({ otp: otp }, "OTP: ")
 
     await user.save({ validateBeforeSave: false })
 
@@ -432,7 +430,7 @@ export const validateForgottenPassword = asyncHandler(async (req, res) => {
 
     // console.log("Hased otp", hashedOtp);
 
-    logger.info({ hashedOtp }, "Hased otp")
+    // logger.info({ hashedOtp }, "Hased otp")
 
 
     const user = await User.findOne({
