@@ -181,13 +181,19 @@ function Document() {
             ydoc,
             {
                 autoConnect: true,
-            }
+
+            },
+            { withCredentials: true }
         );
 
         provider.on("status", ({ status }) => {
             console.log("Collaboration status:", status);
         });
 
+
+        provider.on("connection-error", (error) => {
+            console.error("Yjs rejected:", error.message);
+        });
         return () => {
             provider.disconnect();
         };
@@ -223,6 +229,7 @@ function Document() {
 
 
         } catch (error) {
+            console.log("errorccccccccccccccccccccccc")
             console.log("errorccccccccccccccccccccccc", error)
             console.error(
                 "Error fetching document:",

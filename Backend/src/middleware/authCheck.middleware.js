@@ -15,10 +15,7 @@ const logInAuth = async (req, res, next) => {
 
     const accessToken = req.cookies?.accessToken;
     const refreshToken = req.cookies?.refreshToken;
-    const hashedToken = crypto
-        .createHash("sha256")
-        .update(refreshToken)
-        .digest("hex")
+
 
 
     if (accessToken) {
@@ -60,6 +57,11 @@ const logInAuth = async (req, res, next) => {
         );
     }
 
+    const hashedToken = crypto
+        .createHash("sha256")
+        .update(refreshToken)
+        .digest("hex")
+
     try {
 
         const decodedRefreshToken = jwt.verify(
@@ -73,7 +75,7 @@ const logInAuth = async (req, res, next) => {
             throw new ApiError(401, "User not found.");
         }
 
-
+        // hashtoken
         // console.log("=", user.refreshToken)
         // console.log("-", refreshToken)
         // console.log("-", hashToken(refreshToken))
